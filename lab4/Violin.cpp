@@ -6,10 +6,6 @@ Violin::Violin(int stringCount, const double* tensions)
 {
 }
 
-void Violin::play()
-{
-    std::cout << "Играет скрипка\n";
-}
 
 void Violin::tune()
 {
@@ -20,4 +16,9 @@ void Violin::tune()
 std::string Violin::getType() const
 {
     return "Violin";
+}
+void Violin::play()
+{
+    registerPlay(1);
+    std::cout << "Играет скрипка\n";
 }

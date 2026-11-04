@@ -6,12 +6,12 @@ Flute::Flute(double diaphragm, const std::string& material)
 {
 }
 
-void Flute::play()
-{
-    std::cout << "Играет флейта\n";
-}
-
 std::string Flute::getType() const
 {
     return "Flute";
+}
+void Flute::play()
+{
+    registerPlay(2);
+    std::cout << "Играет флейта\n";
 }

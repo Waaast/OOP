@@ -5,12 +5,23 @@
 
 class MusicalInstrument
 {
+private:
+    static int objectCount;
+    static int playCounts[4];
+protected:
+    static void registerPlay(int typeIndex);
 public:
-    virtual ~MusicalInstrument() = default;
+    MusicalInstrument();
+    MusicalInstrument(const MusicalInstrument& other);
+    virtual ~MusicalInstrument();
 
     virtual void play() = 0;
     virtual void tune() = 0;
     virtual std::string getType() const = 0;
+
+    static int getObjectCount();
+
+    static std::string getMostPlayedType();
 };
 
 #endif

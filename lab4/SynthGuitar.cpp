@@ -30,13 +30,14 @@ void SynthGuitar::setPatch(const std::string& patch)
 
     this->patch = patch;
 }
-
 void SynthGuitar::play()
 {
     if (!powered)
     {
         throw std::logic_error("Сначала включите питание");
     }
+
+    registerPlay(3);
 
     std::cout << "Играет гитара с синтезатором. Тембр: "
               << patch << '\n';

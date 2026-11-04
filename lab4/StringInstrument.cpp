@@ -29,7 +29,8 @@ StringInstrument::StringInstrument(
 }
 
 StringInstrument::StringInstrument(const StringInstrument& other)
-    : stringCount(other.stringCount),
+    : MusicalInstrument(other),
+      stringCount(other.stringCount),
       tensions(new double[other.stringCount])
 {
     for (int i = 0; i < stringCount; i++)
