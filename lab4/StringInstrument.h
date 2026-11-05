@@ -16,6 +16,8 @@ public:
     ~StringInstrument() override;
 
     void tune() override;
+
+    double getTension(int index) const;
 };
 
 #endif

@@ -74,3 +74,12 @@ void StringInstrument::tune()
         tensions[i] = 60.0;
     }
 }
+double StringInstrument::getTension(int index) const
+{
+    if (index < 0 || index >= stringCount)
+    {
+        throw std::out_of_range("Неверный индекс струны");
+    }
+
+    return tensions[index];
+}

@@ -1,4 +1,5 @@
 #include "MusicalInstrument.h"
+#include <iostream>
 
 int MusicalInstrument::objectCount = 0;
 
@@ -54,4 +55,8 @@ std::string MusicalInstrument::getMostPlayedType()
     };
 
     return types[mostPlayedIndex];
+}
+void printInfo(const MusicalInstrument& instrument)
+{
+    std::cout << "Тип: " << instrument.getType() << "\nВсего инструментов: " << MusicalInstrument::objectCount << '\n';
 }

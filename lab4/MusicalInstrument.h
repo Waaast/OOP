@@ -1,6 +1,6 @@
 #ifndef MUSICAL_INSTRUMENT_H
 #define MUSICAL_INSTRUMENT_H
-
+#include <ostream>
 #include <string>
 
 class MusicalInstrument
@@ -22,6 +22,8 @@ public:
     static int getObjectCount();
 
     static std::string getMostPlayedType();
+
+    friend void printInfo(const MusicalInstrument& instrument);
 };
 
 #endif
