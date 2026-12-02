@@ -145,3 +145,15 @@ class Polygon<double, 4> {
         return positive == 4 || negative == 4;
     }
 };
+template <>
+inline void printPolygon<double, 4>(const Polygon<double, 4>& polygon) {
+    std::cout << "Вершины четырёхугольника:\n";
+
+    for (std::size_t i = 0; i < 4; ++i) {
+        auto point = polygon.getPoint(i);
+        std::cout << '(' << point.x << ", " << point.y << ")\n";
+    }
+
+    std::cout << "Площадь: " << polygon.area() << '\n';
+    std::cout << "Четырехугольник выпуклый? " << (polygon.isConvex() ? "да" : "нет") << '\n';
+}
