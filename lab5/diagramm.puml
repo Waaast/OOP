@@ -1,0 +1,44 @@
+@startuml
+title Лабораторная работа № 5. Многоугольники
+
+class "Polygon<T, Vertices>" as PolygonTemplate <<шаблон>> {
+    - points: Point[Vertices]
+    - {static} totalPolygonsDefined: std::size_t
+    + Polygon()
+    + Polygon(vertices)
+    + getPoint(index: std::size_t): Point
+    + {static} getTotalPolygonsDefined(): std::size_t
+}
+
+class "Polygon<double, 4>" as Quadrilateral <<специализация>> {
+    - points: Point[4]
+    - {static} totalPolygonsDefined: std::size_t
+    + Polygon()
+    + Polygon(vertices)
+    + getPoint(index: std::size_t): Point
+    + {static} getTotalPolygonsDefined(): std::size_t
+    + area(): double
+    + isConvex(): bool
+}
+
+class "Polygon<T, Vertices>::Point" as GenericPoint <<структура>> {
+    + x: T
+    + y: T
+}
+
+class "Polygon<double, 4>::Point" as QuadPoint <<структура>> {
+    + x: double
+    + y: double
+}
+
+class Centroid <<структура>> {
+    + x: double
+    + y: double
+}
+
+PolygonTemplate *-- "Vertices" GenericPoint : points
+Quadrilateral *-- "4" QuadPoint : points
+Quadrilateral ..> PolygonTemplate : полная специализация
+
+
+@enduml
