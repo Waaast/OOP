@@ -75,3 +75,51 @@ Centroid calculateCentroid(const Polygon<T, Vertices>& polygon) {
 
     return {sumX / Vertices, sumY / Vertices};
 }
+
+template <>
+class Polygon<double, 4> {
+    public:
+        struct Point {
+            double x;
+            double y;
+        };
+
+    private:
+        Point points[4]{};
+        static std::size_t totalPolygonsDefined;
+
+    public:
+        Polygon(const Point (&vertices)[4]) {
+            for (std::size_t i = 0; i < 4; ++i) {
+                points[i] = vertices[i];
+            }
+
+            ++totalPolygonsDefined;
+            ++count;
+        }
+
+        Point getPoint(std::size_t index) const {
+            return points[index];
+        }
+
+        static std::size_t getTotalPolygonsDefined() {
+            return totalPolygonsDefined;
+        }
+
+        template <typename U, std::size_t N>
+        friend void translate(Polygon<U, N>& polygon, U dx, U dy);
+
+        double area() const {
+            double sum =
+                (points[0].x * points[1].y - points[1].x * points[0].y) +
+                (points[1].x * points[2].y - points[2].x * points[1].y) +
+                (points[2].x * points[3].y - points[3].x * points[2].y) +
+                (points[3].x * points[0].y - points[0].x * points[3].y);
+
+            if (sum < 0) {
+                sum = -sum;
+            }
+
+            return sum / 2;
+        }
+};
