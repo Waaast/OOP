@@ -122,4 +122,26 @@ class Polygon<double, 4> {
 
             return sum / 2;
         }
+
+        bool isConvex() const {
+        int positive = 0;
+        int negative = 0;
+
+        for (std::size_t i = 0; i < 4; ++i) {
+            Point a = points[i];
+            Point b = points[(i + 1) % 4];
+            Point c = points[(i + 2) % 4];
+
+            double turn = (b.x - a.x) * (c.y - b.y)
+                        - (b.y - a.y) * (c.x - b.x);
+
+            if (turn > 0) {
+                ++positive;
+            } else if (turn < 0) {
+                ++negative;
+            }
+        }
+
+        return positive == 4 || negative == 4;
+    }
 };
