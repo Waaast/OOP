@@ -49,4 +49,18 @@ int main() {
     std::cout << "Четырехугольников: " << Polygon<double, 4>::getTotalPolygonsDefined() << "\n";
 
     //std::cout << "Четырехугольник выпуклый? " << (squaretwo.isConvex() ? "да" : "нет") << '\n';
+
+    std::cout << "\n";
+    std::cout << "\n";
+    std::cout << "\n";
+    std::cout << "\n";
+    std::cout << "\n";
+    std::cout << "\n";
+
+    std::cout << triangle;
+    std::cout << square;
+
+    Polygon<double, 4> inputPolygon({{0, 0}, {0, 0}, {0, 0}, {0, 0}});
+    std::cin >> inputPolygon;
+    std::cout << inputPolygon;
 }

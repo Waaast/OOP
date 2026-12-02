@@ -31,11 +31,16 @@ class Polygon {
         Point getPoint(std::size_t index) const {
             return points[index];
         }
-        template <typename U, std::size_t N>
-        friend void translate(Polygon<U, N>& polygon, U dx, U dy);
+
         static std::size_t getTotalPolygonsDefined() {
             return totalPolygonsDefined;
         }
+
+        template <typename U, std::size_t N>
+        friend void translate(Polygon<U, N>& polygon, U dx, U dy);
+        
+        template <typename U, std::size_t N>
+        friend std::istream& operator>>(std::istream& in, Polygon<U, N>& polygon);
 };
 
 template <typename T, std::size_t Vertices>
@@ -109,6 +114,9 @@ class Polygon<double, 4> {
         template <typename U, std::size_t N>
         friend void translate(Polygon<U, N>& polygon, U dx, U dy);
 
+        template <typename U, std::size_t N>
+        friend std::istream& operator>>(std::istream& in, Polygon<U, N>& polygon);
+
         double area() const {
             double sum =
                 (points[0].x * points[1].y - points[1].x * points[0].y) +
@@ -156,4 +164,32 @@ inline void printPolygon<double, 4>(const Polygon<double, 4>& polygon) {
 
     std::cout << "Площадь: " << polygon.area() << '\n';
     std::cout << "Четырехугольник выпуклый? " << (polygon.isConvex() ? "да" : "нет") << '\n';
+}
+
+template <typename T, std::size_t Vertices>
+std::ostream& operator<<(std::ostream& out, const Polygon<T, Vertices>& polygon) {
+    out << "Вершины многоугольника:\n";
+    for (std::size_t i = 0; i < Vertices; ++i) {
+        auto point = polygon.getPoint(i);
+        out << '(' << point.x << ", " << point.y << ")\n";
+    }
+
+    return out;
+}
+
+template <typename T, std::size_t Vertices>
+std::istream& operator>>(std::istream& in, Polygon<T, Vertices>& polygon) {
+    typename Polygon<T, Vertices>::Point newPoints[Vertices]{};
+
+    for (std::size_t i = 0; i < Vertices; ++i) {
+        if (!(in >> newPoints[i].x >> newPoints[i].y)) {
+            return in;
+        }
+    }
+
+    for (std::size_t i = 0; i < Vertices; ++i) {
+        polygon.points[i] = newPoints[i];
+    }
+
+    return in;
 }
